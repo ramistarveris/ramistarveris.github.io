@@ -1093,12 +1093,6 @@ import * as Mediabunny from 'https://cdn.jsdelivr.net/npm/mediabunny@1.59.0/dist
     function selectElement(type, id) {
         selectedType = type;
         selectedId = id;
-
-        if (type === 'video') {
-            const span = getSpanByClipId(id);
-            if (span) activeClipId = id;
-        }
-
         renderTimeline();
     }
 
@@ -2866,12 +2860,12 @@ import * as Mediabunny from 'https://cdn.jsdelivr.net/npm/mediabunny@1.59.0/dist
         stopPreviewLayerAudio();
 
         const current = video.currentTime;
-        const selectedClip = getSelectedVideoClip();
+        const activeClip = clips.find((clip) => clip.id === activeClipId);
         const matching = (
-            selectedClip
-            && current >= selectedClip.sourceStart - EPSILON
-            && current <= selectedClip.sourceEnd + EPSILON
-                ? selectedClip
+            activeClip
+            && current >= activeClip.sourceStart - EPSILON
+            && current <= activeClip.sourceEnd + EPSILON
+                ? activeClip
                 : clips.find((clip) => (
                     current >= clip.sourceStart - EPSILON
                     && current <= clip.sourceEnd + EPSILON
@@ -3049,9 +3043,15 @@ import * as Mediabunny from 'https://cdn.jsdelivr.net/npm/mediabunny@1.59.0/dist
     });
 
     timelineWorkspace.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+
+        const cutTarget = event.ctrlKey
+            && event.target.closest('.video-item')
+            && !event.target.closest('button');
+
         if (
-            event.button !== 0
-            || event.target.closest('.layer-item, .layer-label, .item-trim-handle')
+            !cutTarget
+            && event.target.closest('.layer-item, .layer-label, .item-trim-handle')
         ) {
             return;
         }
