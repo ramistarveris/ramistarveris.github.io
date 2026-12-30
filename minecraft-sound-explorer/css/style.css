@@ -1,32 +1,8 @@
 :root {
-    color-scheme: dark;
-    --bg: #101114;
-    --surface: #181a1f;
-    --hover: #24272e;
-    --line: #30343c;
-    --text: #e5e7eb;
-    --muted: #989ea9;
-    --accent: #a8d9c5;
-    --button-bg: #e1e5e9;
-    --button-text: #181b20;
-    --button-hover: #fff;
     --danger: #f4aaaa;
-    --mono: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
-    --ui: "Segoe UI", "Noto Sans JP", Meiryo, sans-serif;
 }
 
 :root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f6f7f9;
-    --surface: #fff;
-    --hover: #e8ebef;
-    --line: #cdd3dc;
-    --text: #202630;
-    --muted: #596371;
-    --accent: #217957;
-    --button-bg: #252c36;
-    --button-text: #fff;
-    --button-hover: #10151d;
     --danger: #b83c3c;
 }
 

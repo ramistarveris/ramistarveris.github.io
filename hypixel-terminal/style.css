@@ -1,18 +1,15 @@
 :root {
-  color-scheme: dark;
-  --bg: #101114;
-  --surface: #181a1f;
-  --hover: #24272e;
-  --line: #30343c;
-  --text: #e5e7eb;
-  --muted: #989ea9;
-  --accent: #a8d9c5;
+  --complete: #6fe08a;
   --green: #0a9a0a;
   --yellow: #a39f2e;
   --red: #a81414;
   --blue: #0f62c4;
   --orange: #f07a12;
   --magenta: #8f148f;
+}
+
+:root[data-theme="light"] {
+  --complete: #16824a;
 }
 
 * {
@@ -23,9 +20,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 14px;
 }
 
 body {
@@ -41,11 +36,6 @@ button {
   color: inherit;
 }
 
-:is(button, input, a):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .hidden {
   display: none !important;
 }
@@ -59,26 +49,16 @@ button {
 .selection-screen {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  min-height: 100vh;
+  padding-bottom: 36px;
+}
+
+.picker {
+  display: grid;
   gap: 20px;
-  width: min(100% - 32px, 480px);
-  padding: 36px 0;
-}
-
-.back-link {
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.back-link:hover {
-  color: var(--text);
-}
-
-.selection-screen h1 {
-  margin: 2px 0 0;
-  font-size: 24px;
-  font-weight: 600;
+  width: min(100%, 480px);
+  margin: auto;
+  padding-top: 20px;
 }
 
 .size-control {
@@ -230,7 +210,7 @@ button {
 }
 
 .game-screen.complete .timer {
-  color: #6fe08a;
+  color: var(--complete);
 }
 
 .back-row {

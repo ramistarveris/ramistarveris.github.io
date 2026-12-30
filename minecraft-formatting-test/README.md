@@ -16,8 +16,7 @@ minecraft-formatting-test/
 ├── css/
 │   └── style.css       Theme, layout, controls, and responsive rules
 ├── js/
-│   ├── app.js          Parser, fonts, rendering, camera, and UI behavior
-│   └── theme.js        Early theme loading, toggle button, and saved preference
+│   └── app.js          Parser, fonts, rendering, camera, and UI behavior
 ├── assets/
 │   ├── chat-1.png      Original background image 1
 │   └── chat-2.png      Original background image 2
@@ -59,7 +58,7 @@ The editor, controls, settings dialog, and status messages follow the selected
 mode. Bright syntax tokens get darker inks in the light editor, but the canvas
 preview keeps its original Minecraft colors, backgrounds, wrapping, and zoom.
 
-`js/theme.js` loads before the stylesheet to restore the saved theme before the
+`../theme.js` (shared by every page) loads before the stylesheet to restore the saved theme before the
 page is painted. Both JavaScript files and the HTML use four spaces per indent.
 
 ## Fonts and network access

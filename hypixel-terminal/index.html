@@ -3,29 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101114">
   <title>F7 / M7 P3 Terminal Trainer</title>
+  <script src="../theme.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
-  <main id="selectionScreen" class="screen selection-screen">
-    <header>
-      <a class="back-link" href="../index.html">← My Projects</a>
-      <h1>F7 / M7 P3 Terminal</h1>
+  <main id="selectionScreen" class="shell selection-screen">
+    <header class="topbar">
+      <div>
+        <a class="back-link" href="../index.html">← My Projects</a>
+        <h1>F7 / M7 P3 Terminal</h1>
+      </div>
+      <button id="themeToggle" class="icon theme-toggle" type="button" aria-label="ライトモードに切り替え">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/></svg>
+      </button>
     </header>
 
-    <label class="size-control">
-      <span>Solver Size</span>
-      <input id="sizeRange" type="range" min="70" max="200" step="5" value="100">
-      <strong id="sizeValue">100%</strong>
-    </label>
+    <div class="picker">
+      <label class="size-control">
+        <span>Solver Size</span>
+        <input id="sizeRange" type="range" min="70" max="200" step="5" value="100">
+        <strong id="sizeValue">100%</strong>
+      </label>
 
-    <div class="type-grid">
-      <button data-type="numbers">Numbers</button>
-      <button data-type="colors">Colors</button>
-      <button data-type="startswith">Starts With</button>
-      <button data-type="redgreen">Red / Green</button>
-      <button data-type="rubix">Rubix</button>
-      <button data-type="melody">Melody</button>
+      <div class="type-grid">
+        <button data-type="numbers">Numbers</button>
+        <button data-type="colors">Colors</button>
+        <button data-type="startswith">Starts With</button>
+        <button data-type="redgreen">Red / Green</button>
+        <button data-type="rubix">Rubix</button>
+        <button data-type="melody">Melody</button>
+      </div>
     </div>
   </main>
 

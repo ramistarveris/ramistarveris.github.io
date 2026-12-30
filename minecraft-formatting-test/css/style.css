@@ -3,14 +3,6 @@
 /* Theme tokens */
 
 :root {
-  color-scheme: dark;
-  --bg: #101114;
-  --surface: #181a1f;
-  --hover: #24272e;
-  --line: #30343c;
-  --text: #e5e7eb;
-  --muted: #989ea9;
-  --accent: #a8d9c5;
   --warning: #e2b878;
   --copy-bg: #e1e5e9;
   --copy-text: #181b20;
@@ -33,21 +25,11 @@
   --toast-bg: #e1e5e9;
   --toast-text: #1b2026;
   --toast-shadow: #0006;
-  --mono: Consolas,"SFMono-Regular","Liberation Mono",monospace;
-  --ui: "Segoe UI","Noto Sans JP",Meiryo,sans-serif;
 }
 
 /* Light mode changes the interface, not the in-game preview. */
 
 :root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f6f7f9;
-  --surface: #fff;
-  --hover: #e8ebef;
-  --line: #cdd3dc;
-  --text: #202630;
-  --muted: #616975;
-  --accent: #217957;
   --warning: #88561e;
   --copy-bg: #252c36;
   --copy-text: #fff;
@@ -82,7 +64,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 13px/1.6 var(--ui);
+  font: 14px/1.6 var(--ui);
 }
 
 button,input,select,textarea {

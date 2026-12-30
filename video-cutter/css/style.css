@@ -1,20 +1,10 @@
 :root {
-    color-scheme: dark;
-    --bg: #101114;
-    --surface: #181a1f;
+    --page-width: 1660px;
     --surface-2: #14161a;
     --surface-3: #202329;
-    --hover: #272b33;
-    --line: #30343c;
     --line-strong: #48505b;
-    --text: #eef0f3;
-    --muted: #b3bac5;
     --muted-strong: #d0d5dc;
-    --accent: #a8d9c5;
     --accent-strong: #cbf4e2;
-    --button-bg: #e1e5e9;
-    --button-text: #181b20;
-    --button-hover: #fff;
     --clip-bg: #25342f;
     --clip-border: #557066;
     --image-bg: #293044;
@@ -23,27 +13,14 @@
     --audio-border: #74658e;
     --success: #92deb4;
     --danger: #f4aaaa;
-    --mono: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
-    --ui: "Segoe UI", "Noto Sans JP", Meiryo, sans-serif;
 }
 
 :root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f6f7f9;
-    --surface: #fff;
     --surface-2: #f1f3f6;
     --surface-3: #e9edf2;
-    --hover: #e6e9ee;
-    --line: #cdd3dc;
     --line-strong: #aeb6c2;
-    --text: #202630;
-    --muted: #596371;
     --muted-strong: #333e4b;
-    --accent: #217957;
     --accent-strong: #155f43;
-    --button-bg: #252c36;
-    --button-text: #fff;
-    --button-hover: #10151d;
     --clip-bg: #dcece5;
     --clip-border: #83aa99;
     --image-bg: #e0e7f5;
