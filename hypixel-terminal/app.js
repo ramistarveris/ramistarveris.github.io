@@ -341,7 +341,7 @@
         else if (state.type === 'rubix') {
           const diff = rubixDiffs[slot];
           if (diff !== 0) {
-            showSolverCell(cell, diff < 0 ? 'negative' : '', diff);
+            showSolverCell(cell, diff < 0 ? 'negative' : 'positive', diff);
             armCell(cell, () => handleRubix(slot, 0), () => handleRubix(slot, 1));
           }
         }
@@ -358,14 +358,9 @@
       for (let col = 0; col < 6; col++) {
         const cell = makeCell();
 
-        if (col === p.target) {
+        if (!state.finished && col === p.target) {
           cell.classList.add('column');
-        }
-
-        if (row === p.stage && col === p.target) {
-          const target = document.createElement('span');
-          target.className = 'melody-target';
-          cell.appendChild(target);
+          if (row === 3) cell.classList.add('last-row');
         }
 
         if (!state.finished && row === p.stage && col === p.current) {
@@ -374,9 +369,13 @@
           cell.appendChild(runner);
         }
 
-        if (!state.finished && col === 5 && row === p.stage) {
-          showSolverCell(cell);
-          armCell(cell, () => handleMelody(row));
+        if (!state.finished && col === 5) {
+          if (row === p.stage) {
+            showSolverCell(cell);
+            armCell(cell, () => handleMelody(row));
+          } else {
+            cell.classList.add('waiting');
+          }
         }
 
         grid.appendChild(cell);
